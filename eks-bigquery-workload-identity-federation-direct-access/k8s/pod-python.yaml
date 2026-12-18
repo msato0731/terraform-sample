@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: py-client
+  namespace: bq-reader
+spec:
+  serviceAccountName: bq-reader
+  containers:
+    - name: client
+      image: python:3.13-slim
+      command: ["sleep", "infinity"]
+      env:
+        - name: GOOGLE_APPLICATION_CREDENTIALS
+          value: /etc/workload-identity/credential-configuration.json
+        # GOOGLE_CLOUD_PROJECT はあえて設定しない（プロジェクトの自動検出を確認するため）
+      volumeMounts:
+        - name: token
+          mountPath: /var/run/service-account
+          readOnly: true
+        - name: workload-identity-credential-configuration
+          mountPath: /etc/workload-identity
+          readOnly: true
+  volumes:
+    - name: token
+      projected:
+        sources:
+          - serviceAccountToken:
+              audience: <K8S_TOKEN_AUDIENCE>
+              expirationSeconds: 3600
+              path: token
+    - name: workload-identity-credential-configuration
+      configMap:
+        name: wif-credential-configuration

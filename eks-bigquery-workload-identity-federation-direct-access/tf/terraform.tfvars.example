@@ -1,0 +1,3 @@
+wif_project_id               = "<WIF_PROJECT_ID>"
+bigquery_project_id          = "<BIGQUERY_PROJECT_ID>"
+endpoint_public_access_cidrs = ["<YOUR_IP>/32"]
