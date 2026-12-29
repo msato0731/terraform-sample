@@ -3,7 +3,7 @@
 GitHub Actions から Workload Identity 連携で認証して `terraform plan` を実行する検証コードです。
 Plan 用サービスアカウントには、対象リソースの閲覧ロールと、自システムの state の読み取りだけを付けます。
 
-ブログ記事: 公開後にリンクを追記します
+ブログ記事: [Google Cloud の terraform plan 用の権限を絞ってみた（GitHub Actions + Workload Identity 連携）](https://dev.classmethod.jp/articles/gcp-terraform-plan-least-privilege-github-actions/)
 
 | ディレクトリ | 内容 |
 | --- | --- |
