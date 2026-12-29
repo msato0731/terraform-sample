@@ -1,0 +1,6 @@
+seed_project_id            = "<SEED_PROJECT_ID>"
+wif_project_id             = "<WIF_PROJECT_ID>"
+system_a_project_id        = "<SYSTEM_A_PROJECT_ID>"
+state_bucket_name          = "<STATE_BUCKET>"
+github_repository          = "<OWNER>@<OWNER_ID>/<REPO>@<REPO_ID>"
+github_repository_owner_id = "<OWNER_ID>"
